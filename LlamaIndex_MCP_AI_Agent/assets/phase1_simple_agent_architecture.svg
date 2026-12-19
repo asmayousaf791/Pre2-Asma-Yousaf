@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="ansGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <style>
+      .title { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; fill: #f8fafc; }
+      .sub { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 600; fill: #94a3b8; }
+      .label { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 700; fill: #f8fafc; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #cbd5e1; }
+      .flow-cyan {
+        stroke: #38bdf8;
+        stroke-width: 2.6;
+        fill: none;
+        stroke-dasharray: 8 6;
+        animation: dashFlow 1.4s linear infinite;
+      }
+      .flow-amber {
+        stroke: #f59e0b;
+        stroke-width: 2.4;
+        fill: none;
+        stroke-dasharray: 7 6;
+        animation: dashFlow 1.8s linear infinite;
+      }
+      .flow-green {
+        stroke: #10b981;
+        stroke-width: 2.6;
+        fill: none;
+        stroke-dasharray: 8 6;
+        animation: dashFlow 1.4s linear infinite;
+      }
+      .pulse-ring {
+        animation: pulseGlow 2.4s ease-in-out infinite;
+      }
+      .dot-live {
+        animation: blinkDot 1.6s ease-in-out infinite;
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -28; }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { stroke-opacity: 0.45; stroke-width: 2; }
+        50% { stroke-opacity: 1; stroke-width: 3.5; }
+      }
+      @keyframes blinkDot {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="920" height="430" rx="16" fill="url(#bg1)"/>
+  <rect x="10" y="10" width="900" height="410" rx="12" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="34" cy="34" r="5" fill="#38bdf8" class="dot-live"/>
+  <text x="48" y="39" font-size="14" class="title">PHASE 1 ARCHITECTURE — AUTONOMOUS TOOL-CALLING AI AGENT (LOCAL TOOLS)</text>
+  <rect x="708" y="20" width="186" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="801" y="37" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle" font-family="Segoe UI, sans-serif">LlamaIndex FunctionAgent</text>
+
+  <!-- User Prompt -->
+  <rect x="26" y="150" width="154" height="118" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="26" y="150" width="154" height="28" rx="10" fill="#0284c7"/>
+  <text x="103" y="169" font-size="11" class="label" text-anchor="middle">1. USER PROMPT</text>
+  <text x="103" y="198" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI, sans-serif">"Find active AI students</text>
+  <text x="103" y="214" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI, sans-serif">&amp; get Apple's exact</text>
+  <text x="103" y="230" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI, sans-serif">live stock price"</text>
+  <text x="103" y="254" font-size="9.5" fill="#7dd3fc" text-anchor="middle" font-family="Consolas, monospace">CampusPulse UI</text>
+
+  <!-- Agent Brain -->
+  <rect x="228" y="76" width="234" height="248" rx="14" fill="#131c31" stroke="#818cf8" class="pulse-ring"/>
+  <rect x="228" y="76" width="234" height="36" rx="12" fill="url(#brainGrad)"/>
+  <text x="345" y="99" font-size="12" class="label" text-anchor="middle">2. AGENT BRAIN (LLM LOOP)</text>
+
+  <text x="345" y="132" font-size="11.5" font-weight="700" fill="#e0e7ff" text-anchor="middle" font-family="Segoe UI, sans-serif">Google Gemini (temp = 0.0)</text>
+  <text x="345" y="148" font-size="10" fill="#94a3b8" text-anchor="middle" font-family="Consolas, monospace">3-Model Fallback Pool</text>
+
+  <!-- Thought box -->
+  <rect x="244" y="162" width="202" height="44" rx="8" fill="#1e293b" stroke="#6366f1"/>
+  <text x="345" y="180" font-size="10.5" font-weight="800" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI, sans-serif">A. THOUGHT &amp; PLANNING</text>
+  <text x="345" y="196" font-size="9.5" fill="#cbd5e1" text-anchor="middle" font-family="Segoe UI, sans-serif">Reads tool names, types &amp; docstrings</text>
+
+  <!-- Action box -->
+  <rect x="244" y="216" width="202" height="44" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="345" y="234" font-size="10.5" font-weight="800" fill="#7dd3fc" text-anchor="middle" font-family="Segoe UI, sans-serif">B. ACTION (JSON TOOL CALL)</text>
+  <text x="345" y="250" font-size="9.5" fill="#cbd5e1" text-anchor="middle" font-family="Segoe UI, sans-serif">Selects exact tool + arguments</text>
+
+  <!-- Guardrail box -->
+  <rect x="244" y="270" width="202" height="38" rx="8" fill="#1f2937" stroke="#f59e0b"/>
+  <text x="345" y="287" font-size="10" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Segoe UI, sans-serif">C. ANTI-LOOP GUARDRAIL</text>
+  <text x="345" y="301" font-size="9.2" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI, sans-serif">Prevents infinite web retries</text>
+
+  <!-- Local Tools Stack -->
+  <rect x="518" y="68" width="218" height="82" rx="11" fill="#111827" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="518" y="68" width="218" height="24" rx="9" fill="#065f46"/>
+  <text x="627" y="84" font-size="10.5" class="label" text-anchor="middle">SQLite Student DB (4 Tools)</text>
+  <text x="530" y="110" class="mono">• query_students · stats</text>
+  <text x="530" y="126" class="mono">• update_status · add_student</text>
+  <text x="530" y="142" font-size="9.5" fill="#6ee7b7" font-family="Segoe UI, sans-serif">Read + Write Live Persistence</text>
+
+  <rect x="518" y="166" width="218" height="74" rx="11" fill="#111827" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="518" y="166" width="218" height="24" rx="9" fill="#0369a1"/>
+  <text x="627" y="182" font-size="10.5" class="label" text-anchor="middle">Live Web Search (ddgs)</text>
+  <text x="530" y="208" class="mono">• web_search(query)</text>
+  <text x="530" y="226" font-size="9.5" fill="#7dd3fc" font-family="Segoe UI, sans-serif">Fresh real-time news &amp; info</text>
+
+  <rect x="518" y="256" width="218" height="74" rx="11" fill="#111827" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="518" y="256" width="218" height="24" rx="9" fill="#b45309"/>
+  <text x="627" y="272" font-size="10.5" class="label" text-anchor="middle">Live Market API (Yahoo)</text>
+  <text x="530" y="298" class="mono">• get_stock_price(ticker)</text>
+  <text x="530" y="316" font-size="9.5" fill="#fde68a" font-family="Segoe UI, sans-serif">149s → 8.2s exact price fix!</text>
+
+  <!-- Final Output -->
+  <rect x="774" y="144" width="122" height="126" rx="12" fill="url(#ansGrad)"/>
+  <text x="835" y="180" font-size="12" class="label" text-anchor="middle">4. FINAL</text>
+  <text x="835" y="197" font-size="12" class="label" text-anchor="middle">ANSWER</text>
+  <text x="835" y="220" font-size="10" fill="#d1fae5" text-anchor="middle" font-family="Segoe UI, sans-serif">Markdown UI +</text>
+  <text x="835" y="235" font-size="10" fill="#d1fae5" text-anchor="middle" font-family="Segoe UI, sans-serif">Tool Call Trace</text>
+  <text x="835" y="255" font-size="9.5" fill="#a7f3d0" text-anchor="middle" font-family="Consolas, monospace">0 Hallucination</text>
+
+  <!-- Animated Arrows -->
+  <path d="M 182 208 L 222 208" class="flow-cyan" marker-end="url(#arrCyan)"/>
+  <path d="M 464 162 L 512 114" class="flow-cyan" marker-end="url(#arrCyan)"/>
+  <path d="M 464 202 L 512 202" class="flow-cyan" marker-end="url(#arrCyan)"/>
+  <path d="M 464 242 L 512 292" class="flow-cyan" marker-end="url(#arrCyan)"/>
+  <path d="M 738 202 L 768 202" class="flow-green" marker-end="url(#arrGreen)"/>
+
+  <!-- Animated Observation Loop -->
+  <path d="M 627 334 L 627 374 L 345 374 L 345 330" class="flow-amber" marker-end="url(#arrAmber)"/>
+  <rect x="376" y="360" width="222" height="24" rx="12" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="487" y="376" font-size="10" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Segoe UI, sans-serif">3. OBSERVATION LOOP (Multi-Tool Chain)</text>
+</svg>
