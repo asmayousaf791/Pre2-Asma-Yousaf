@@ -12,22 +12,7 @@ A production-ready **Retrieval-Augmented Generation (RAG)** system built on **Pi
 
 ## 1. System Architecture (2-Phase RAG Pipeline)
 
-```mermaid
-flowchart LR
-    subgraph P1 ["Phase 1: Offline Indexing (Runs Once Per Document)"]
-        A["Load Document<br/>(PDF / HTML / MD / TXT)"] --> B["Section-Aware Chunking<br/>(650 chars · 120 overlap)"]
-        B --> C["all-MiniLM-L6-v2<br/>(384-D ONNX · L2 Norm)"]
-        C --> D[("Pinecone Serverless<br/>metric = cosine · namespaces")]
-    end
-
-    subgraph P2 ["Phase 2: Live Retrieval & Grounded Generation"]
-        E["User Question"] --> F["Same 384-D Embedder"]
-        F --> G["Pinecone Top-K Search<br/>(top_k = 5 · Cosine)"]
-        D -.-> G
-        G --> H["Google Gemini LLM<br/>(temp = 0.1 · Grounded Prompt)"]
-        H --> I["Cited Answer +<br/>Source Chunk Scores"]
-    end
-```
+![Universal Document RAG Architecture](assets/rag_pinecone_architecture.svg)
 
 ---
 
@@ -58,7 +43,9 @@ flowchart LR
 
 ```text
 Pinecone_Document_RAG_System/
-├── README.md                  # Project documentation & architecture guide
+├── README.md                  # Project documentation & animated architecture guide
+├── assets/
+│   └── rag_pinecone_architecture.svg  # Animated 2-phase RAG architecture diagram
 ├── config.json                # Vector DB, chunking, embedding & retrieval config
 ├── embedder.py                # 384-D ONNX all-MiniLM-L6-v2 encoder (Mean Pool + L2)
 ├── ingest.py                  # Section-aware chunker & Pinecone batch upserter (43 chunks)

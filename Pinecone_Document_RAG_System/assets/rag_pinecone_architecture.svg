@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ragBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="pineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <marker id="rBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="rTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="rViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .t-head { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; fill: #0f172a; }
+      .t-phase { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 10.5px; letter-spacing: 0.7px; }
+      .t-card { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 12px; fill: #0f172a; }
+      .t-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 500; font-size: 10.2px; fill: #475569; }
+      .t-mono { font-family: Consolas, 'Courier New', monospace; font-size: 10px; fill: #1d4ed8; font-weight: 700; }
+      .flow-blue {
+        stroke: #2563eb;
+        stroke-width: 2.5;
+        fill: none;
+        stroke-dasharray: 8 5;
+        animation: dashMove 1.4s linear infinite;
+      }
+      .flow-teal {
+        stroke: #0d9488;
+        stroke-width: 2.5;
+        fill: none;
+        stroke-dasharray: 8 5;
+        animation: dashMove 1.4s linear infinite;
+      }
+      .flow-violet {
+        stroke: #7c3aed;
+        stroke-width: 2.3;
+        fill: none;
+        stroke-dasharray: 7 5;
+        animation: dashMove 1.7s linear infinite;
+      }
+      .pulse-box {
+        animation: softPulse 2.4s ease-in-out infinite;
+      }
+      .live-dot {
+        animation: blinkDot 1.6s ease-in-out infinite;
+      }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -26; }
+      }
+      @keyframes softPulse {
+        0%, 100% { stroke-opacity: 0.45; stroke-width: 2; }
+        50% { stroke-opacity: 1; stroke-width: 3.2; }
+      }
+      @keyframes blinkDot {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Crisp Light Canvas -->
+  <rect x="0" y="0" width="920" height="430" rx="16" fill="url(#ragBg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="32" cy="32" r="5" fill="#2563eb" class="live-dot"/>
+  <text x="46" y="37" font-size="14" class="t-head">UNIVERSAL DOCUMENT RAG ARCHITECTURE — PINECONE SERVERLESS + GEMINI</text>
+  <rect x="708" y="18" width="186" height="26" rx="13" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <text x="801" y="35" font-size="10.8" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="Segoe UI, sans-serif">384-D ONNX · Top-K Cosine</text>
+
+  <!-- PHASE 1 CONTAINER -->
+  <rect x="24" y="60" width="872" height="148" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <rect x="38" y="70" width="376" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="52" y="85" class="t-phase" fill="#1d4ed8">PHASE 1: OFFLINE INDEXING (RUNS ONCE PER DOCUMENT)</text>
+
+  <!-- P1 Node 1 -->
+  <rect x="38" y="104" width="174" height="88" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="125" y="128" class="t-card" text-anchor="middle">1. Document Loader</text>
+  <text x="125" y="148" class="t-sub" text-anchor="middle">PDF · HTML · MD · TXT</text>
+  <text x="125" y="168" class="t-mono" text-anchor="middle">pypdf · BS4 · pathlib</text>
+
+  <!-- P1 Node 2 -->
+  <rect x="248" y="104" width="184" height="88" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="340" y="128" class="t-card" text-anchor="middle">2. Smart Chunking</text>
+  <text x="340" y="148" class="t-sub" text-anchor="middle">650 chars · 120 overlap</text>
+  <text x="340" y="168" class="t-mono" text-anchor="middle">Section-aware splitting</text>
+
+  <!-- P1 Node 3 -->
+  <rect x="468" y="104" width="186" height="88" rx="10" fill="#f8fafc" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="561" y="128" class="t-card" text-anchor="middle">3. Embedding Model</text>
+  <text x="561" y="148" class="t-sub" text-anchor="middle">all-MiniLM-L6-v2 (ONNX)</text>
+  <text x="561" y="168" class="t-mono" text-anchor="middle">384-D · Mean Pool · L2</text>
+
+  <!-- P1 Node 4 (Pinecone) -->
+  <rect x="690" y="104" width="190" height="88" rx="10" fill="url(#pineGrad)" stroke="#60a5fa" class="pulse-box"/>
+  <text x="785" y="128" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Segoe UI, sans-serif">4. Pinecone Vector DB</text>
+  <text x="785" y="148" font-size="10.2" fill="#dbeafe" text-anchor="middle" font-family="Segoe UI, sans-serif">Serverless · Per-File Namespaces</text>
+  <text x="785" y="168" font-size="10" font-weight="700" fill="#fde68a" text-anchor="middle" font-family="Consolas, monospace">metric = cosine (dim 384)</text>
+
+  <!-- P1 Animated Arrows -->
+  <path d="M 214 148 L 242 148" class="flow-blue" marker-end="url(#rBlue)"/>
+  <path d="M 434 148 L 462 148" class="flow-blue" marker-end="url(#rBlue)"/>
+  <path d="M 656 148 L 684 148" class="flow-blue" marker-end="url(#rBlue)"/>
+
+  <!-- PHASE 2 CONTAINER -->
+  <rect x="24" y="246" width="872" height="160" rx="12" fill="#ffffff" stroke="#ccfbf1" stroke-width="1.6"/>
+  <rect x="38" y="256" width="352" height="22" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="52" y="271" class="t-phase" fill="#047857">PHASE 2: LIVE RETRIEVAL &amp; GROUNDED GENERATION</text>
+
+  <!-- P2 Node 1 -->
+  <rect x="38" y="290" width="174" height="96" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+  <text x="125" y="314" class="t-card" text-anchor="middle">1. User Question</text>
+  <text x="125" y="335" class="t-sub" text-anchor="middle">"Why did DBSCAN fail &amp;</text>
+  <text x="125" y="351" class="t-sub" text-anchor="middle">what was RoBERTa Acc?"</text>
+  <text x="125" y="371" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle" font-family="Consolas, monospace">Flask Chat UI / CLI</text>
+
+  <!-- P2 Node 2 -->
+  <rect x="248" y="290" width="184" height="96" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+  <text x="340" y="314" class="t-card" text-anchor="middle">2. Same Embedder</text>
+  <text x="340" y="336" class="t-sub" text-anchor="middle">Query → 384-D vector</text>
+  <text x="340" y="356" class="t-sub" text-anchor="middle">L2 Normalized</text>
+  <text x="340" y="373" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle" font-family="Consolas, monospace">Matches Index Dim!</text>
+
+  <!-- P2 Node 3 -->
+  <rect x="468" y="290" width="186" height="96" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="561" y="314" class="t-card" text-anchor="middle">3. Top-K Retrieval</text>
+  <text x="561" y="336" class="t-sub" text-anchor="middle">Pinecone Cosine Search</text>
+  <text x="561" y="356" class="t-sub" text-anchor="middle">Top-5 Chunks + Scores</text>
+  <text x="561" y="373" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle" font-family="Consolas, monospace">top_k = 5 · Citations</text>
+
+  <!-- P2 Node 4 (Gemini) -->
+  <rect x="690" y="290" width="190" height="96" rx="10" fill="url(#gemGrad)"/>
+  <text x="785" y="314" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Segoe UI, sans-serif">4. Gemini Grounded QA</text>
+  <text x="785" y="336" font-size="10.2" fill="#d1fae5" text-anchor="middle" font-family="Segoe UI, sans-serif">Prompt = Context + Query</text>
+  <text x="785" y="354" font-size="10.2" fill="#d1fae5" text-anchor="middle" font-family="Segoe UI, sans-serif">Zero Hallucination Rules</text>
+  <text x="785" y="373" font-size="10" font-weight="700" fill="#fef08a" text-anchor="middle" font-family="Consolas, monospace">temp = 0.1 · Cited Answer</text>
+
+  <!-- P2 Animated Arrows -->
+  <path d="M 214 338 L 242 338" class="flow-teal" marker-end="url(#rTeal)"/>
+  <path d="M 434 338 L 462 338" class="flow-teal" marker-end="url(#rTeal)"/>
+  <path d="M 656 338 L 684 338" class="flow-teal" marker-end="url(#rTeal)"/>
+
+  <!-- Animated Cross-Phase Vector Search Bridge -->
+  <path d="M 785 194 L 785 227 L 561 227 L 561 284" class="flow-violet" marker-end="url(#rViolet)"/>
+  <rect x="598" y="215" width="166" height="22" rx="11" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="681" y="230" font-size="9.6" font-weight="800" fill="#6d28d9" text-anchor="middle" font-family="Segoe UI, sans-serif">Cosine Similarity Search</text>
+</svg>
