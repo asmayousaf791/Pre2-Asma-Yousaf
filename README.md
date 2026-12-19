@@ -6,7 +6,7 @@
   <a href="#-major-ai--ml--genai-projects"><strong>🚀 Major Projects</strong></a> ·
   <a href="#-interactive-project-deep-dives-click-to-expand"><strong>🔍 Interactive Deep-Dives</strong></a> ·
   <a href="#-technology-stack"><strong>🛠️ Tech Stack</strong></a> ·
-  <a href="#-pre-internship-foundational-tasks-task1--task_15"><strong>📚 15 Tasks</strong></a> ·
+  <a href="#-pre-internship-foundational-tasks-task_01--task_15"><strong>📚 15 Tasks</strong></a> ·
   <a href="#-security--engineering-standards"><strong>🔒 Security</strong></a>
 </p>
 
@@ -91,7 +91,7 @@ Welcome to my **AI / Machine Learning & Generative AI Pre-Internship Portfolio**
 
 ---
 
-## 📚 Pre-Internship Foundational Tasks (`Task1` – `Task_15`)
+## 📚 Pre-Internship Foundational Tasks (`Task_01` – `Task_15`)
 
 <details>
 <summary><strong>Click to view all 15 Foundational ML, Unsupervised, RL, DL &amp; CNN Tasks</strong></summary>
@@ -99,12 +99,21 @@ Welcome to my **AI / Machine Learning & Generative AI Pre-Internship Portfolio**
 
 | Task | Folder Link | Core Topic |
 | :---: | :--- | :--- |
-| **1 – 5** | [`Task1/`](./Task1) · [`Task_2/`](./Task_2) · [`Task_3/`](./Task_3) · [`Task_4/`](./Task_4) · [`Task_5/`](./Task_5) | Scraping, PostgreSQL import, preprocessing, data validation, and EDA. |
-| **6 – 11** | [`Task_6/`](./Task_6) · [`Task_7/`](./Task_7) · [`Task_8/`](./Task_8) · [`Task_9/`](./Task_9) · [`Task_10/`](./Task_10) · [`Task_11/`](./Task_11) | Feature engineering, Logistic/KNN/DT/RF/SVM, SMOTE Before/After comparison, and AutoML benchmarks (PyCaret, FLAML, H2O, TPOT, AutoGluon). |
-| **12** | [`Task_12_Unsupervised_PCA_Clustering/`](./Task_12_Unsupervised_PCA_Clustering) | Unsupervised Learning — PCA, Hierarchical &amp; DBSCAN clustering on 100K news. |
-| **13** | [`Task_13_Reinforcement_Learning_QLearning/`](./Task_13_Reinforcement_Learning_QLearning) | Reinforcement Learning — Value-based Q-Learning news recommendation agent. |
-| **14** | [`Task_14_Deep_Learning_News_Classifier/`](./Task_14_Deep_Learning_News_Classifier) | Deep Learning — Multi-Layer Perceptron (ANN) news classifier on TF-IDF features. |
-| **15** | [`Task_15_CNN_Image_Detection_Sobel/`](./Task_15_CNN_Image_Detection_Sobel) | Computer Vision / CNN — Sobel edge detection kernels, stride &amp; feature maps. |
+| **01** | [`Task_01_News_Web_Scraping/`](./Task_01_News_Web_Scraping) | News Web Scraping (100K dataset collection & source summaries). |
+| **02** | [`Task_02_PostgreSQL_Data_Ingestion/`](./Task_02_PostgreSQL_Data_Ingestion) | Automated PostgreSQL CSV data ingestion pipeline. |
+| **03** | [`Task_03_Data_Preprocessing/`](./Task_03_Data_Preprocessing) | Text cleaning, normalization & preprocessing pipeline. |
+| **04** | [`Task_04_Data_Validation_Quality/`](./Task_04_Data_Validation_Quality) | Data validation & quality engineering checks. |
+| **05** | [`Task_05_Exploratory_Data_Analysis/`](./Task_05_Exploratory_Data_Analysis) | Exploratory Data Analysis (EDA) on 100K news articles. |
+| **06** | [`Task_06_Feature_Engineering/`](./Task_06_Feature_Engineering) | TF-IDF & NLP feature engineering for classification. |
+| **07** | [`Task_07_Logistic_Regression/`](./Task_07_Logistic_Regression) | Logistic Regression baseline classifier. |
+| **08** | [`Task_08_KNN_DecisionTree_RandomForest/`](./Task_08_KNN_DecisionTree_RandomForest) | KNN, Decision Tree &amp; Random Forest classification models. |
+| **09** | [`Task_09_SVM_LazyPredict_AutoGluon/`](./Task_09_SVM_LazyPredict_AutoGluon) | SVM, LazyPredict &amp; AutoGluon model benchmarking. |
+| **10** | [`Task_10_SMOTE_Data_Augmentation/`](./Task_10_SMOTE_Data_Augmentation) | SMOTE data augmentation &amp; Before/After model comparison. |
+| **11** | [`Task_11_AutoML_Benchmark_Suite/`](./Task_11_AutoML_Benchmark_Suite) | Full AutoML benchmark suite (PyCaret, FLAML, H2O, TPOT). |
+| **12** | [`Task_12_Unsupervised_PCA_Clustering/`](./Task_12_Unsupervised_PCA_Clustering) | Unsupervised Learning — PCA, Hierarchical &amp; DBSCAN clustering. |
+| **13** | [`Task_13_Reinforcement_Learning_QLearning/`](./Task_13_Reinforcement_Learning_QLearning) | Reinforcement Learning — Value-based Q-Learning recommendation agent. |
+| **14** | [`Task_14_Deep_Learning_News_Classifier/`](./Task_14_Deep_Learning_News_Classifier) | Deep Learning — Multi-Layer Perceptron (ANN) news classifier. |
+| **15** | [`Task_15_CNN_Image_Detection_Sobel/`](./Task_15_CNN_Image_Detection_Sobel) | Computer Vision / CNN — Sobel edge detection kernels &amp; stride. |
 
 </details>
 
