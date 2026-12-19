@@ -1,0 +1,20 @@
+{
+  "index_name": "news-readme-rag",
+  "namespace": "readme-v1",
+  "source_document": "G:\\news_scraping_project\\README.md",
+  "total_chunks_indexed": 43,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "metric": "cosine",
+  "sample_sections": [
+    "1. End-to-End Pipeline Architecture",
+    "2. Iterative Engineering & Data-Centric AI Journey (How We Went From `93.74%` \u2192 `96.40%`)",
+    "3. Visualizations & Per-Class Performance (`roberta-base` \u2014 `96.40%` Test Accuracy)",
+    "4. Project Folder Structure",
+    "5. Step-by-Step Setup & Execution Guide (For Any New User)",
+    "6. Input & Output Datasets Documentation",
+    "7. Configuration Parameters Across All Pipeline Stages",
+    "8. Key Technical Decisions & Justifications",
+    "End-to-End News Article Processing, Unsupervised Clustering & Transformer Classification Pipeline"
+  ]
+}

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal PDF / HTML RAG Assistant (Pinecone + Gemini) | Asma Yousaf</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #dbe3ec;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .header {
+      background: linear-gradient(120deg, var(--navy) 0%, #312e81 60%, var(--indigo) 100%);
+      color: #fff;
+      padding: 20px 28px;
+      border-bottom: 4px solid var(--emerald);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.2);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 3px;
+    }
+    .header h1 { font-size: 22px; font-weight: 800; }
+    .header-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+
+    .container {
+      max-width: 1240px;
+      margin: 22px auto 40px;
+      padding: 0 22px;
+    }
+
+    /* Upload Bar */
+    .upload-bar {
+      background: linear-gradient(135deg, #ffffff 0%, var(--indigo-soft) 100%);
+      border: 1.5px dashed #818cf8;
+      border-radius: 14px;
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .upload-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .upload-left strong { font-size: 14.5px; color: var(--navy); }
+    .upload-left span { font-size: 12.5px; color: var(--muted); }
+    .upload-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    select {
+      border: 1.5px solid #c7d2fe;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fff;
+    }
+    .upload-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ask-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    input[type="text"] {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--indigo), #3730a3);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.green { background: linear-gradient(135deg, var(--emerald), #047857); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .chip {
+      background: var(--indigo-soft);
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--indigo); color: #fff; }
+
+    .answer-box {
+      background: linear-gradient(135deg, #f8fafc 0%, var(--emerald-soft) 100%);
+      border: 1.5px solid #a7f3d0;
+      border-left: 5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .answer-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+    .answer-text { font-size: 14.5px; color: var(--navy); white-space: pre-wrap; }
+    .timing {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #a7f3d0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      gap: 16px;
+    }
+
+    .chunk-card {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--indigo);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      background: #fafbff;
+      font-size: 12.5px;
+    }
+    .chunk-meta {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #312e81;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+    }
+    .score-pill {
+      background: var(--indigo);
+      color: #fff;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .chunk-body {
+      color: #334155;
+      white-space: pre-wrap;
+      max-height: 110px;
+      overflow-y: auto;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+    }
+    .all-chunks-scroll { max-height: 520px; overflow-y: auto; padding-right: 4px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <div class="eyebrow">Universal Document RAG · PDF, HTML, Markdown &amp; TXT</div>
+        <h1>Interactive Pinecone + Gemini RAG Assistant</h1>
+        <div class="header-sub">Upload any PDF or HTML file → Auto-Chunk → 384-D MiniLM Embed → Pinecone Upsert → Live Q&amp;A · By Asma Yousaf</div>
+      </div>
+      <div class="pills">
+        <div class="pill"><span class="dot"></span> Index: {{ index_name }}</div>
+        <div class="pill">384-D Cosine</div>
+        <div class="pill">Top-K: {{ top_k }}</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Universal File Upload + Document Switcher -->
+    <div class="upload-bar">
+      <div class="upload-left">
+        <div>
+          <strong>📂 Upload Any PDF / HTML / MD / TXT File</strong><br/>
+          <span>Instantly chunks, embeds (384-D), and indexes into its own Pinecone namespace.</span>
+        </div>
+      </div>
+      <div class="upload-controls">
+        <input type="file" id="fileInput" accept=".pdf,.html,.htm,.md,.txt" />
+        <button class="btn green" id="uploadBtn" onclick="uploadFile()">⬆️ Upload &amp; Index</button>
+        <select id="docSelect" onchange="onDocChange()"></select>
+      </div>
+      <div class="upload-status" id="uploadStatus" style="display:none;"></div>
+    </div>
+
+    <div class="grid">
+      <!-- Left: Ask & RAG Answer -->
+      <section class="card">
+        <div class="card-head">
+          <span>💬 Ask Questions About Selected Document</span>
+          <span id="activeDocTag" style="font-size: 11.5px; color: var(--indigo);">README.md</span>
+        </div>
+
+        <div class="ask-row">
+          <input type="text" id="qInput" placeholder="Ask anything about the currently selected PDF, HTML, or README..." />
+          <button class="btn" id="askBtn" onclick="askQuestion()">🔍 Ask RAG</button>
+        </div>
+
+        <div class="chips" id="demoChips"></div>
+
+        <div id="emptyMsg" style="text-align:center; padding: 36px 16px; color: var(--muted);">
+          <div style="font-size: 34px; margin-bottom: 8px;">📄</div>
+          <p><strong>Upload any PDF / HTML above or ask about README.md</strong></p>
+          <p style="font-size: 13px; margin-top: 4px;">Every answer is strictly grounded in Top-{{ top_k }} Pinecone chunks retrieved via Cosine Similarity.</p>
+        </div>
+
+        <div id="answerSection" style="display:none;">
+          <div class="answer-box">
+            <div class="answer-title">✨ Grounded Answer (Google Gemini API)</div>
+            <div class="answer-text" id="answerText"></div>
+            <div class="timing">
+              <span id="retTime">⚡ Pinecone Retrieval: — ms</span>
+              <span id="genTime">🤖 Gemini Generation: — ms</span>
+            </div>
+          </div>
+
+          <div style="font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 8px;">
+            Retrieved Top-{{ top_k }} Source Chunks from Pinecone
+          </div>
+          <div id="retrievedList"></div>
+        </div>
+      </section>
+
+      <!-- Right: Indexed Chunks Inspector -->
+      <section class="card">
+        <div class="card-head">
+          <span id="chunksHeader">🗂️ Indexed Chunks</span>
+          <span id="nsBadge" style="font-size: 11px; color: var(--muted);">readme-v1</span>
+        </div>
+        <div class="all-chunks-scroll" id="allChunksBox">
+          <p style="font-size:12.5px; color:var(--muted);">Loading chunks...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const DEFAULT_NS = "{{ default_namespace }}";
+    let activeNS = DEFAULT_NS;
+
+    const README_DEMOS = [
+      "What was the final RoBERTa test accuracy and Macro-F1?",
+      "Why did DBSCAN fail on 384-D embeddings?",
+      "How many articles were scraped and cleaned?",
+      "Summarize the main findings of this document."
+    ];
+
+    function renderChips() {
+      const box = document.getElementById("demoChips");
+      box.innerHTML = "";
+      const list = activeNS === DEFAULT_NS
+        ? README_DEMOS
+        : [
+            "Summarize the main topic and key points of this document.",
+            "What are the most important numbers or methods mentioned?",
+            "List the key stages or steps described in this file."
+          ];
+      list.forEach((q) => {
+        const b = document.createElement("button");
+        b.className = "chip";
+        b.textContent = q;
+        b.onclick = () => { document.getElementById("qInput").value = q; askQuestion(); };
+        box.appendChild(b);
+      });
+    }
+
+    async function refreshDocuments(selectNS) {
+      const res = await fetch("/api/documents");
+      const data = await res.json();
+      const sel = document.getElementById("docSelect");
+      sel.innerHTML = "";
+      data.documents.forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = d.namespace;
+        opt.textContent = `${d.filename} (${d.chunk_count} chunks)`;
+        sel.appendChild(opt);
+      });
+      if (selectNS) {
+        sel.value = selectNS;
+        activeNS = selectNS;
+      }
+      onDocChange();
+    }
+
+    function onDocChange() {
+      const sel = document.getElementById("docSelect");
+      activeNS = sel.value || DEFAULT_NS;
+      const label = sel.options[sel.selectedIndex]?.textContent || activeNS;
+      document.getElementById("activeDocTag").textContent = label;
+      document.getElementById("nsBadge").textContent = activeNS;
+      renderChips();
+      loadChunks();
+    }
+
+    async function uploadFile() {
+      const input = document.getElementById("fileInput");
+      if (!input.files || !input.files.length) {
+        alert("Please choose a .pdf, .html, .md, or .txt file first.");
+        return;
+      }
+      const btn = document.getElementById("uploadBtn");
+      const status = document.getElementById("uploadStatus");
+      btn.disabled = true;
+      btn.textContent = "⏳ Indexing into Pinecone...";
+      status.style.display = "block";
+      status.style.color = "#4f46e5";
+      status.textContent = "Extracting text, chunking, embedding (384-D), and upserting to Pinecone...";
+
+      const form = new FormData();
+      form.append("file", input.files[0]);
+
+      try {
+        const res = await fetch("/api/upload", { method: "POST", body: form });
+        const data = await res.json();
+        if (!res.ok) {
+          status.style.color = "#dc2626";
+          status.textContent = "Error: " + (data.error || "Upload failed");
+          return;
+        }
+        status.style.color = "#059669";
+        status.textContent = `✅ Indexed "${data.filename}" → ${data.chunk_count} chunks (${data.total_chars.toLocaleString()} chars) into Pinecone namespace "${data.namespace}" in ${data.elapsed_ms} ms!`;
+        await refreshDocuments(data.namespace);
+        document.getElementById("answerSection").style.display = "none";
+        document.getElementById("emptyMsg").style.display = "block";
+      } catch (e) {
+        status.style.color = "#dc2626";
+        status.textContent = "Upload error: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⬆️ Upload & Index";
+      }
+    }
+
+    async function askQuestion() {
+      const q = document.getElementById("qInput").value.trim();
+      if (!q) return;
+      const btn = document.getElementById("askBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Searching...";
+
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, namespace: activeNS })
+        });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || "Error"); return; }
+
+        document.getElementById("emptyMsg").style.display = "none";
+        document.getElementById("answerSection").style.display = "block";
+        document.getElementById("answerText").textContent = data.answer;
+        document.getElementById("retTime").textContent = `⚡ Pinecone Retrieval: ${data.retrieval_ms} ms`;
+        document.getElementById("genTime").textContent = `🤖 Gemini Generation: ${data.generation_ms} ms`;
+
+        const list = document.getElementById("retrievedList");
+        list.innerHTML = "";
+        data.chunks.forEach((c, idx) => {
+          const div = document.createElement("div");
+          div.className = "chunk-card";
+          div.innerHTML = `
+            <div class="chunk-meta">
+              <span>#${idx+1} · ${c.id} · ${escapeHtml(c.section)}</span>
+              <span class="score-pill">Cosine ${(c.score * 100).toFixed(1)}%</span>
+            </div>
+            <div class="chunk-body">${escapeHtml(c.text)}</div>
+          `;
+          list.appendChild(div);
+        });
+      } catch (e) {
+        alert("Server error: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 Ask RAG";
+      }
+    }
+
+    async function loadChunks() {
+      const box = document.getElementById("allChunksBox");
+      try {
+        const res = await fetch(`/api/chunks?namespace=${encodeURIComponent(activeNS)}`);
+        const data = await res.json();
+        document.getElementById("chunksHeader").textContent = `🗂️ Indexed Chunks (${data.total})`;
+        box.innerHTML = "";
+        data.chunks.forEach((c) => {
+          const d = document.createElement("div");
+          d.className = "chunk-card";
+          d.innerHTML = `
+            <div class="chunk-meta">
+              <span>${c.id}</span>
+              <span style="color:#475569; font-weight:600;">${escapeHtml(c.section.slice(0, 30))}</span>
+            </div>
+            <div class="chunk-body">${escapeHtml(c.text)}</div>
+          `;
+          box.appendChild(d);
+        });
+      } catch (e) {
+        box.innerHTML = "<p>Could not load chunks.</p>";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    document.getElementById("qInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") askQuestion();
+    });
+    refreshDocuments(DEFAULT_NS);
+  </script>
+</body>
+</html>

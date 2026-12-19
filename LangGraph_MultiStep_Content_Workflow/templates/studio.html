@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuillGraph Studio — LangGraph 3-Step Essay Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #fbfaf7;
+      --ink: #12211b;
+      --ink-muted: #52635b;
+      --emerald: #0b5d47;
+      --emerald-mid: #107a5c;
+      --emerald-soft: #e6f4ef;
+      --gold: #c68b2c;
+      --gold-soft: #fdf6e7;
+      --border: #e3dfd6;
+      --shadow-sm: 0 2px 10px rgba(18, 33, 27, 0.04);
+      --shadow-md: 0 12px 32px rgba(18, 33, 27, 0.07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle animated ambient blobs */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+    .blob.one {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #b7e4d4, transparent 70%);
+      top: -120px; left: -90px;
+    }
+    .blob.two {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #f3dfb8, transparent 70%);
+      bottom: -100px; right: -80px;
+      animation-delay: -7s;
+    }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.08); }
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 244, 239, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), #158062);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(11, 93, 71, 0.25);
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+    .brand p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .nav-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .pill.live {
+      background: var(--emerald-soft);
+      border-color: #bfe3d5;
+      color: var(--emerald);
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: livePulse 2.2s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Main Shell */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+    }
+
+    /* Animated LangGraph Pipeline Visualizer */
+    .graph-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .graph-strip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .graph-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .graph-timer {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pipeline-track {
+      display: grid;
+      grid-template-columns: auto 1fr minmax(170px, 1.35fr) 1fr minmax(170px, 1.35fr) 1fr minmax(170px, 1.35fr) 1fr auto;
+      align-items: center;
+      gap: 6px;
+    }
+    .terminal-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      background: #12211b;
+      color: #f7f4ec;
+      text-align: center;
+    }
+    .terminal-pill.end-done {
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(11, 93, 71, 0.16);
+      transition: all 0.4s ease;
+    }
+
+    .edge-line {
+      height: 3px;
+      border-radius: 999px;
+      background: #e5e1d8;
+      position: relative;
+      overflow: hidden;
+    }
+    .edge-line.active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+      animation: flowBeam 1.2s linear infinite;
+    }
+    .edge-line.done {
+      background: linear-gradient(90deg, var(--emerald), #189872);
+    }
+    @keyframes flowBeam {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .node-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .node-card:hover {
+      transform: translateY(-2px);
+      border-color: #b7d8cb;
+    }
+    .node-card.running {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 4px rgba(198, 139, 44, 0.16);
+      animation: nodeBreathe 1.6s ease-in-out infinite;
+    }
+    .node-card.done {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    @keyframes nodeBreathe {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(198, 139, 44, 0.14); }
+      50% { box-shadow: 0 0 0 8px rgba(198, 139, 44, 0.04); }
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .node-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-muted);
+    }
+    .node-card.running .node-badge { color: #9a6412; }
+    .node-card.done .node-badge { color: var(--emerald); }
+
+    .node-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .node-card.running .node-status { color: #b46e09; }
+    .node-card.done .node-status { color: var(--emerald); }
+
+    .node-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .node-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* Two-column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* Left Composer */
+    .composer-body {
+      padding: 22px;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .composer-body h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .composer-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      margin-bottom: 15px;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--emerald);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(11, 93, 71, 0.1);
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Tone Pills */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tone-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tone-btn:hover { border-color: #b7d8cb; color: var(--ink); }
+    .tone-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Primary CTA */
+    .run-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), #138263);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(11, 93, 71, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .run-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(11, 93, 71, 0.3);
+    }
+    .run-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2.2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+    .run-btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Sample Prompts */
+    .samples {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .samples-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 9px;
+    }
+    .sample-chip {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sample-chip:hover {
+      background: var(--gold-soft);
+      border-color: #e4c78d;
+      transform: translateX(3px);
+    }
+    .sample-chip strong { display: block; font-size: 12.5px; color: var(--emerald); }
+
+    /* Right Output Reader */
+    .reader-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab:hover { background: #efece4; color: var(--ink); }
+    .tab.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--emerald);
+      box-shadow: var(--shadow-sm);
+    }
+    .reader-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .action-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .action-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    .reader-canvas {
+      padding: 30px 36px;
+      min-height: 540px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 84px 24px;
+      color: var(--ink-muted);
+    }
+    .empty-icon {
+      width: 62px; height: 62px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+    .empty-state h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .empty-state p {
+      font-size: 13.5px;
+      max-width: 460px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Editorial Typography for Rendered Essay */
+    .doc-view {
+      display: none;
+      animation: slideReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .doc-view.active { display: block; }
+    @keyframes slideReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .essay-paper {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.78;
+      color: #192620;
+      max-width: 72ch;
+    }
+    .essay-paper h1 {
+      font-size: 30px;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--emerald-soft);
+    }
+    .essay-paper h2 {
+      font-size: 21px;
+      color: var(--emerald);
+      margin: 24px 0 10px;
+    }
+    .essay-paper h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin: 18px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .essay-paper p { margin-bottom: 14px; }
+    .essay-paper ul { margin: 8px 0 16px 22px; }
+    .essay-paper li { margin-bottom: 7px; }
+    .essay-paper strong { color: var(--ink); }
+
+    .notes-card {
+      margin-top: 26px;
+      padding: 16px 20px;
+      border-radius: 13px;
+      background: var(--gold-soft);
+      border: 1px solid #ebd2a0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .notes-card h4 {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #8f5c10;
+      margin-bottom: 8px;
+    }
+    .notes-card ul { margin-left: 18px; }
+
+    .code-box {
+      background: #10201a;
+      color: #d9f3e7;
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-bottom: 18px;
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-tile {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .stat-tile span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .stat-tile strong {
+      display: block;
+      font-size: 18px;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    .error-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+      .pipeline-track { grid-template-columns: 1fr; gap: 10px; }
+      .edge-line { width: 3px; height: 18px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <h1>QuillGraph Studio</h1>
+          <p>LangGraph 3-Step Stateful Essay Workflow</p>
+        </div>
+      </div>
+      <div class="nav-badges">
+        <span class="pill">LangGraph StateGraph</span>
+        <span class="pill live"><span class="dot"></span> Gemini Live Streaming</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Live Animated LangGraph Pipeline Strip -->
+    <section class="graph-strip">
+      <div class="graph-strip-header">
+        <div class="graph-title">⚡ Live LangGraph Execution Graph (START → 3 Nodes → END)</div>
+        <div class="graph-timer" id="graphTimer">Ready — waiting for Title &amp; Summary</div>
+      </div>
+
+      <div class="pipeline-track">
+        <div class="terminal-pill">START</div>
+        <div class="edge-line" id="edge-0"></div>
+
+        <div class="node-card" id="node-plan_outline" onclick="switchTab('outline')">
+          <div class="node-top">
+            <span class="node-badge">Step 1 · Node</span>
+            <span class="node-status" id="status-plan_outline">Idle</span>
+          </div>
+          <div class="node-name">plan_outline</div>
+          <div class="node-meta" id="meta-plan_outline">Thesis &amp; Blueprint</div>
+        </div>
+
+        <div class="edge-line" id="edge-1"></div>
+
+        <div class="node-card" id="node-write_draft" onclick="switchTab('draft')">
+          <div class="node-top">
+            <span class="node-badge">Step 2 · Node</span>
+            <span class="node-status" id="status-write_draft">Idle</span>
+          </div>
+          <div class="node-name">write_draft</div>
+          <div class="node-meta" id="meta-write_draft">Full Essay Draft</div>
+        </div>
+
+        <div class="edge-line" id="edge-2"></div>
+
+        <div class="node-card" id="node-polish_essay" onclick="switchTab('final')">
+          <div class="node-top">
+            <span class="node-badge">Step 3 · Node</span>
+            <span class="node-status" id="status-polish_essay">Idle</span>
+          </div>
+          <div class="node-name">polish_essay</div>
+          <div class="node-meta" id="meta-polish_essay">Editor &amp; Final Polish</div>
+        </div>
+
+        <div class="edge-line" id="edge-3"></div>
+        <div class="terminal-pill" id="endPill">END</div>
+      </div>
+    </section>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <!-- Main 2-Column Studio -->
+    <div class="workspace">
+      <!-- Left Input Composer -->
+      <aside class="panel">
+        <div class="composer-body">
+          <div class="section-eyebrow">Essay Brief Input</div>
+          <h2>Compose with LangGraph</h2>
+          <p class="composer-desc">
+            Enter a title and short summary. LangGraph will run 3 specialized nodes sequentially over a shared <code>EssayState</code>.
+          </p>
+
+          <label for="titleInput">Essay Title</label>
+          <input id="titleInput" type="text" placeholder="e.g., The Rise of Agentic AI in Modern Healthcare" />
+
+          <label for="summaryInput">Short Summary / Key Points</label>
+          <textarea id="summaryInput" placeholder="Write 2–4 sentences describing the core idea, angle, or key points you want the essay to cover..."></textarea>
+
+          <label>Writing Tone</label>
+          <div class="tone-grid">
+            <button type="button" class="tone-btn active" data-tone="Academic">🎓 Academic</button>
+            <button type="button" class="tone-btn" data-tone="Persuasive">🔥 Persuasive</button>
+            <button type="button" class="tone-btn" data-tone="Journalistic">📰 Journalistic</button>
+            <button type="button" class="tone-btn" data-tone="Storytelling">✨ Storytelling</button>
+          </div>
+
+          <button id="runBtn" class="run-btn" onclick="startWorkflow()">
+            <span class="spinner"></span>
+            <span id="runBtnText">Run 3-Step LangGraph Pipeline</span>
+          </button>
+
+          <div class="samples">
+            <div class="samples-label">One-Click Demo Topics (For Live Presentation):</div>
+            <button type="button" class="sample-chip" onclick="loadSample(0)">
+              <strong>AI Agents in Healthcare</strong>
+              Diagnostics, hospital workflows &amp; ethical safety
+            </button>
+            <button type="button" class="sample-chip" onclick="loadSample(1)">
+              <strong>Climate Tech &amp; Solar Grids</strong>
+              Clean energy storage, smart grids &amp; economic shift
+            </button>
+            <button type="button" class="sample-chip" onclick="loadSample(2)">
+              <strong>Future of Remote Work &amp; AI</strong>
+              Productivity, human connection &amp; skill evolution
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Interactive Reader -->
+      <section class="panel">
+        <div class="reader-header">
+          <div class="tabs">
+            <button class="tab active" data-tab="final" onclick="switchTab('final')">✨ Final Essay</button>
+            <button class="tab" data-tab="outline" onclick="switchTab('outline')">1. Outline</button>
+            <button class="tab" data-tab="draft" onclick="switchTab('draft')">2. First Draft</button>
+            <button class="tab" data-tab="state" onclick="switchTab('state')">🧩 Graph State</button>
+          </div>
+          <div class="reader-actions">
+            <button class="action-btn" onclick="copyFinalEssay()">📋 Copy Essay</button>
+            <button class="action-btn" onclick="downloadMarkdown()">⬇️ Download .md</button>
+          </div>
+        </div>
+
+        <div class="reader-canvas">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">✒️</div>
+            <h3>Your 3-Step Essay Studio is Ready</h3>
+            <p>
+              Enter any Title &amp; Summary on the left (or click a Demo Topic) and watch each LangGraph node light up in real time:
+              <strong>Outline → Draft → Editorial Polish</strong>.
+            </p>
+          </div>
+
+          <div id="view-final" class="doc-view">
+            <article id="finalEssayHtml" class="essay-paper"></article>
+            <div id="editorialNotesCard" class="notes-card" style="display:none;">
+              <h4>✨ Step 3 Editorial Improvements Made</h4>
+              <div id="editorialNotesHtml"></div>
+            </div>
+          </div>
+
+          <div id="view-outline" class="doc-view">
+            <article id="outlineHtml" class="essay-paper"></article>
+          </div>
+
+          <div id="view-draft" class="doc-view">
+            <article id="draftHtml" class="essay-paper"></article>
+          </div>
+
+          <div id="view-state" class="doc-view">
+            <div class="state-grid">
+              <div class="stat-tile"><span>Total Pipeline Time</span><strong id="statTime">—</strong></div>
+              <div class="stat-tile"><span>Final Word Count</span><strong id="statWords">—</strong></div>
+              <div class="stat-tile"><span>LangGraph Nodes Executed</span><strong id="statNodes">0 / 3</strong></div>
+            </div>
+            <label>Auto-Generated LangGraph Topology (Mermaid)</label>
+            <div id="mermaidBox" class="code-box">Loading graph topology...</div>
+            <label>Live Shared EssayState Snapshot</label>
+            <div id="stateJsonBox" class="code-box">Run the workflow to inspect the live EssayState object.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SAMPLES = [
+      {
+        title: "The Rise of Agentic AI in Modern Healthcare",
+        summary: "Explore how autonomous AI workflows assist doctors with faster diagnostics, streamline clinical paperwork, and personalize patient care while raising critical questions about medical accountability and data privacy.",
+        tone: "Academic"
+      },
+      {
+        title: "How Smart Grids and Battery Tech Are Redefining Clean Energy",
+        summary: "Discuss how grid-scale energy storage and AI-managed solar networks solve renewable intermittency, lower electricity costs for developing economies, and accelerate the global transition away from fossil fuels.",
+        tone: "Journalistic"
+      },
+      {
+        title: "Human Creativity in the Era of Autonomous AI Workflows",
+        summary: "Argue why AI tools amplify rather than replace human judgment in writing, engineering, and design—shifting the most valuable career skills from manual execution toward critical thinking and system orchestration.",
+        tone: "Persuasive"
+      }
+    ];
+
+    let selectedTone = "Academic";
+    let currentState = { outline: "", draft: "", final_essay: "", critique_notes: "", step_metrics: {} };
+    let activeTab = "final";
+
+    // Tone buttons
+    document.querySelectorAll(".tone-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tone-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTone = btn.dataset.tone;
+      });
+    });
+
+    function loadSample(idx) {
+      const s = SAMPLES[idx];
+      document.getElementById("titleInput").value = s.title;
+      document.getElementById("summaryInput").value = s.summary;
+      document.querySelectorAll(".tone-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tone === s.tone);
+      });
+      selectedTone = s.tone;
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabName));
+      const hasContent = currentState.outline || currentState.draft || currentState.final_essay || tabName === "state";
+      document.getElementById("emptyState").style.display = hasContent ? "none" : "block";
+      document.querySelectorAll(".doc-view").forEach(v => v.classList.remove("active"));
+      if (hasContent) {
+        document.getElementById("view-" + tabName).classList.add("active");
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderMarkdown(md) {
+      if (!md) return "<p style='color:#6b7c74;'>Waiting for this LangGraph node to finish...</p>";
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      let html = "";
+      let inList = false;
+
+      const formatInline = (text) => {
+        let t = escapeHtml(text);
+        t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        t = t.replace(/\*(.+?)\*/g, "<em>$1</em>");
+        t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+        return t;
+      };
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          if (inList) { html += "</ul>"; inList = false; }
+          continue;
+        }
+        if (line.startsWith("### ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h3>${formatInline(line.slice(4))}</h3>`;
+        } else if (line.startsWith("## ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h2>${formatInline(line.slice(3))}</h2>`;
+        } else if (line.startsWith("# ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h1>${formatInline(line.slice(2))}</h1>`;
+        } else if (/^[-*•]\s+/.test(line)) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${formatInline(line.replace(/^[-*•]\s+/, ""))}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p>${formatInline(line)}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+      return html;
+    }
+
+    function resetPipelineVisuals() {
+      ["plan_outline", "write_draft", "polish_essay"].forEach((n, idx) => {
+        const card = document.getElementById("node-" + n);
+        card.classList.remove("running", "done");
+        document.getElementById("status-" + n).textContent = "Queued";
+        document.getElementById("edge-" + idx).className = "edge-line";
+      });
+      document.getElementById("edge-3").className = "edge-line";
+      document.getElementById("endPill").classList.remove("end-done");
+      document.getElementById("meta-plan_outline").textContent = "Thesis & Blueprint";
+      document.getElementById("meta-write_draft").textContent = "Full Essay Draft";
+      document.getElementById("meta-polish_essay").textContent = "Editor & Final Polish";
+      document.getElementById("editorialNotesCard").style.display = "none";
+      document.getElementById("errorBanner").style.display = "none";
+    }
+
+    async function startWorkflow() {
+      const title = document.getElementById("titleInput").value.trim();
+      const summary = document.getElementById("summaryInput").value.trim();
+      const errBanner = document.getElementById("errorBanner");
+
+      if (!title || !summary) {
+        errBanner.textContent = "Please enter both an Essay Title and a short Summary first.";
+        errBanner.style.display = "block";
+        return;
+      }
+
+      resetPipelineVisuals();
+      currentState = { title, summary, tone: selectedTone, outline: "", draft: "", final_essay: "", critique_notes: "", step_metrics: {} };
+
+      const btn = document.getElementById("runBtn");
+      const btnText = document.getElementById("runBtnText");
+      btn.disabled = true;
+      btn.classList.add("loading");
+      btnText.textContent = "Streaming LangGraph Nodes...";
+      document.getElementById("graphTimer").textContent = "Executing StateGraph...";
+
+      try {
+        const resp = await fetch("/api/stream-essay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, summary, tone: selectedTone })
+        });
+
+        if (!resp.ok) {
+          const j = await resp.json().catch(() => ({}));
+          throw new Error(j.error || `Server error (${resp.status})`);
+        }
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+        let completedCount = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+
+          for (const part of parts) {
+            const eventLine = part.split("\n").find(l => l.startsWith("event:"));
+            const dataLine = part.split("\n").find(l => l.startsWith("data:"));
+            if (!eventLine || !dataLine) continue;
+
+            const evt = eventLine.replace("event:", "").trim();
+            const payload = JSON.parse(dataLine.replace("data:", "").trim());
+
+            if (evt === "node_start") {
+              const card = document.getElementById("node-" + payload.node);
+              card.classList.remove("done");
+              card.classList.add("running");
+              document.getElementById("status-" + payload.node).textContent = "Running...";
+              document.getElementById("edge-" + (payload.step - 1)).className = "edge-line active";
+              document.getElementById("graphTimer").textContent = `Running Step ${payload.step}/3 (${payload.node})...`;
+            }
+
+            if (evt === "node_complete") {
+              completedCount++;
+              const card = document.getElementById("node-" + payload.node);
+              card.classList.remove("running");
+              card.classList.add("done");
+              document.getElementById("status-" + payload.node).textContent = "✓ Done";
+              document.getElementById("meta-" + payload.node).textContent =
+                `${payload.words} words · ${(payload.elapsed_ms / 1000).toFixed(1)}s`;
+              document.getElementById("edge-" + (payload.step - 1)).className = "edge-line done";
+
+              currentState.outline = payload.outline;
+              currentState.draft = payload.draft;
+              currentState.final_essay = payload.final_essay;
+              currentState.critique_notes = payload.critique_notes;
+
+              document.getElementById("outlineHtml").innerHTML = renderMarkdown(currentState.outline);
+              document.getElementById("draftHtml").innerHTML = renderMarkdown(currentState.draft);
+              document.getElementById("finalEssayHtml").innerHTML = renderMarkdown(currentState.final_essay);
+              document.getElementById("statNodes").textContent = `${completedCount} / 3`;
+
+              if (payload.node === "plan_outline") switchTab("outline");
+              if (payload.node === "write_draft") switchTab("draft");
+              if (payload.node === "polish_essay") {
+                if (currentState.critique_notes) {
+                  document.getElementById("editorialNotesHtml").innerHTML = renderMarkdown(currentState.critique_notes);
+                  document.getElementById("editorialNotesCard").style.display = "block";
+                }
+                switchTab("final");
+              }
+            }
+
+            if (evt === "workflow_done") {
+              document.getElementById("edge-3").className = "edge-line done";
+              document.getElementById("endPill").classList.add("end-done");
+              const secs = (payload.total_ms / 1000).toFixed(1);
+              document.getElementById("graphTimer").textContent = `Completed all 3 nodes in ${secs}s`;
+              document.getElementById("statTime").textContent = `${secs}s`;
+              const finalWords = (payload.state.final_essay || "").trim().split(/\s+/).filter(Boolean).length;
+              document.getElementById("statWords").textContent = `${finalWords} words`;
+              document.getElementById("stateJsonBox").textContent = JSON.stringify(
+                {
+                  title: payload.state.title,
+                  tone: payload.state.tone,
+                  step_metrics: payload.state.step_metrics,
+                  outline_chars: (payload.state.outline || "").length,
+                  draft_chars: (payload.state.draft || "").length,
+                  final_essay_chars: (payload.state.final_essay || "").length
+                },
+                null,
+                2
+              );
+            }
+
+            if (evt === "workflow_error") {
+              throw new Error(payload.error || "Workflow failed.");
+            }
+          }
+        }
+      } catch (err) {
+        errBanner.textContent = "Error: " + err.message;
+        errBanner.style.display = "block";
+        document.getElementById("graphTimer").textContent = "Workflow stopped with an error.";
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("loading");
+        btnText.textContent = "Run 3-Step LangGraph Pipeline";
+      }
+    }
+
+    function copyFinalEssay() {
+      const text = currentState.final_essay || currentState.draft || currentState.outline;
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+    }
+
+    function downloadMarkdown() {
+      const text = currentState.final_essay || currentState.draft || currentState.outline;
+      if (!text) return;
+      const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (currentState.title || "langgraph_essay").replace(/[^a-z0-9]+/gi, "_").toLowerCase() + ".md";
+      a.click();
+    }
+
+    // Load LangGraph Mermaid topology on page load
+    fetch("/api/graph-info")
+      .then(r => r.json())
+      .then(info => {
+        document.getElementById("mermaidBox").textContent = info.mermaid || "";
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

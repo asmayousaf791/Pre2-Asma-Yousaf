@@ -1,0 +1,10 @@
+llama-index-core>=0.12.0
+llama-index-llms-google-genai>=0.1.0
+llama-index-tools-mcp>=0.1.0
+mcp>=1.6.0
+google-api-python-client>=2.150.0
+google-auth-oauthlib>=1.2.0
+ddgs>=7.0.0
+flask>=3.0.0
+requests>=2.32.0
+python-dotenv>=1.0.0

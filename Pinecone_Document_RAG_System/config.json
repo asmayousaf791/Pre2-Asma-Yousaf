@@ -1,0 +1,31 @@
+{
+  "project_name": "README RAG Pipeline with Pinecone Vector Database",
+  "author": "Asma Yousaf",
+  "source_document": "../README.md",
+  "chunking": {
+    "strategy": "markdown_section_aware_overlapping",
+    "chunk_size_chars": 650,
+    "chunk_overlap_chars": 120
+  },
+  "embedding": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "dimension": 384,
+    "max_seq_length": 256,
+    "l2_normalize": true
+  },
+  "pinecone": {
+    "index_name": "news-readme-rag",
+    "dimension": 384,
+    "metric": "cosine",
+    "cloud": "aws",
+    "region": "us-east-1",
+    "namespace": "readme-v1",
+    "top_k": 5
+  },
+  "llm": {
+    "provider": "Google Gemini API",
+    "model_name": "gemini-flash-lite-latest",
+    "temperature": 0.1,
+    "max_output_tokens": 512
+  }
+}

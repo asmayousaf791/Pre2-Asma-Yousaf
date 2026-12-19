@@ -1,0 +1,22 @@
+# Secrets & Credentials (Never Commit!)
+.env
+.env.local
+*.env.local
+credentials.json
+token.json
+*_credentials.json
+
+# Python & Jupyter Caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# Local Temp Databases & Large Artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.safetensors
+*.pt
+*.npy
