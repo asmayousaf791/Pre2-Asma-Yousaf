@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="lgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf8f3"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="emGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b5d47"/>
+      <stop offset="100%" stop-color="#107a5c"/>
+    </linearGradient>
+    <marker id="lgArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0b5d47"/>
+    </marker>
+    <marker id="lgGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#c68b2c"/>
+    </marker>
+    <style>
+      .t-title { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; fill: #12211b; }
+      .t-card { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 12px; fill: #12211b; }
+      .t-sub { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 500; font-size: 10.2px; fill: #4b5e56; }
+      .t-mono { font-family: Consolas, 'Courier New', monospace; font-size: 10px; font-weight: 700; }
+      .flow-em {
+        stroke: #0b5d47;
+        stroke-width: 2.6;
+        fill: none;
+        stroke-dasharray: 8 5;
+        animation: dashGo 1.3s linear infinite;
+      }
+      .flow-gold {
+        stroke: #c68b2c;
+        stroke-width: 2.2;
+        fill: none;
+        stroke-dasharray: 6 5;
+        animation: dashGo 1.7s linear infinite;
+      }
+      .node-pulse {
+        animation: emPulse 2.4s ease-in-out infinite;
+      }
+      .live-dot {
+        animation: blink 1.5s ease-in-out infinite;
+      }
+      @keyframes dashGo {
+        to { stroke-dashoffset: -26; }
+      }
+      @keyframes emPulse {
+        0%, 100% { stroke-opacity: 0.5; stroke-width: 1.8; }
+        50% { stroke-opacity: 1; stroke-width: 3; }
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Crisp Editorial Ivory-Emerald Canvas -->
+  <rect x="0" y="0" width="920" height="400" rx="16" fill="url(#lgBg)" stroke="#d6d3c9" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <circle cx="32" cy="32" r="5" fill="#0b5d47" class="live-dot"/>
+  <text x="46" y="37" font-size="14" class="t-title">LANGGRAPH STATEFUL 3-STEP CONTENT WORKFLOW — QUILLGRAPH STUDIO</text>
+  <rect x="704" y="18" width="190" height="26" rx="13" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4"/>
+  <text x="799" y="35" font-size="10.8" font-weight="700" fill="#0b5d47" text-anchor="middle" font-family="Segoe UI, sans-serif">StateGraph · Live SSE Stream</text>
+
+  <!-- START Pill -->
+  <rect x="24" y="128" width="84" height="72" rx="12" fill="#12211b"/>
+  <text x="66" y="156" font-size="11.5" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="Segoe UI, sans-serif">START</text>
+  <text x="66" y="174" font-size="9.5" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI, sans-serif">Title +</text>
+  <text x="66" y="187" font-size="9.5" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI, sans-serif">Summary</text>
+
+  <!-- NODE 1: plan_outline -->
+  <rect x="144" y="84" width="196" height="160" rx="12" fill="#ffffff" stroke="#0b5d47" class="node-pulse"/>
+  <rect x="144" y="84" width="196" height="28" rx="10" fill="#0b5d47"/>
+  <text x="242" y="102" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Segoe UI, sans-serif">STEP 1 · plan_outline</text>
+  <text x="242" y="132" class="t-card" text-anchor="middle">Outline &amp; Thesis Planner</text>
+  <text x="242" y="152" class="t-sub" text-anchor="middle">Builds Core Thesis, Hook,</text>
+  <text x="242" y="168" class="t-sub" text-anchor="middle">3 Body Blueprints &amp; Closing</text>
+  <rect x="160" y="184" width="164" height="22" rx="6" fill="#ecfdf5"/>
+  <text x="242" y="199" class="t-mono" fill="#047857" text-anchor="middle">writes: state["outline"]</text>
+  <text x="242" y="230" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle" font-family="Consolas, monospace">temp=0.35 · ~307 words · 7.9s</text>
+
+  <!-- NODE 2: write_draft -->
+  <rect x="376" y="84" width="196" height="160" rx="12" fill="#ffffff" stroke="#c68b2c" class="node-pulse"/>
+  <rect x="376" y="84" width="196" height="28" rx="10" fill="#c68b2c"/>
+  <text x="474" y="102" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Segoe UI, sans-serif">STEP 2 · write_draft</text>
+  <text x="474" y="132" class="t-card" text-anchor="middle">Full Content Drafter</text>
+  <text x="474" y="152" class="t-sub" text-anchor="middle">Expands Blueprint into Full</text>
+  <text x="474" y="168" class="t-sub" text-anchor="middle">Multi-Paragraph Markdown</text>
+  <rect x="392" y="184" width="164" height="22" rx="6" fill="#fef3c7"/>
+  <text x="474" y="199" class="t-mono" fill="#92400e" text-anchor="middle">writes: state["draft"]</text>
+  <text x="474" y="230" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle" font-family="Consolas, monospace">temp=0.55 · ~648 words · 4.6s</text>
+
+  <!-- NODE 3: polish_essay -->
+  <rect x="608" y="84" width="196" height="160" rx="12" fill="#ffffff" stroke="#0d9488" class="node-pulse"/>
+  <rect x="608" y="84" width="196" height="28" rx="10" fill="#0d9488"/>
+  <text x="706" y="102" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Segoe UI, sans-serif">STEP 3 · polish_essay</text>
+  <text x="706" y="132" class="t-card" text-anchor="middle">Senior Editorial Polisher</text>
+  <text x="706" y="152" class="t-sub" text-anchor="middle">Elevates Flow, Vocabulary &amp;</text>
+  <text x="706" y="168" class="t-sub" text-anchor="middle">Logs 3 Editorial Notes</text>
+  <rect x="624" y="184" width="164" height="22" rx="6" fill="#ccfbf1"/>
+  <text x="706" y="199" class="t-mono" fill="#0f766e" text-anchor="middle">writes: final + notes</text>
+  <text x="706" y="230" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle" font-family="Consolas, monospace">temp=0.30 · ~649 words · 7.5s</text>
+
+  <!-- END Pill -->
+  <rect x="836" y="128" width="64" height="72" rx="12" fill="url(#emGrad)"/>
+  <text x="868" y="158" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Segoe UI, sans-serif">END</text>
+  <text x="868" y="176" font-size="9.2" fill="#d1fae5" text-anchor="middle" font-family="Segoe UI, sans-serif">Final</text>
+  <text x="868" y="189" font-size="9.2" fill="#d1fae5" text-anchor="middle" font-family="Segoe UI, sans-serif">Output</text>
+
+  <!-- Animated Graph Edges -->
+  <path d="M 110 164 L 138 164" class="flow-em" marker-end="url(#lgArr)"/>
+  <path d="M 342 164 L 370 164" class="flow-em" marker-end="url(#lgArr)"/>
+  <path d="M 574 164 L 602 164" class="flow-em" marker-end="url(#lgArr)"/>
+  <path d="M 806 164 L 830 164" class="flow-em" marker-end="url(#lgArr)"/>
+
+  <!-- Shared State Bus Bar at Bottom -->
+  <rect x="24" y="286" width="876" height="90" rx="12" fill="#ffffff" stroke="#d6d3c9" stroke-width="1.5"/>
+  <rect x="40" y="298" width="232" height="22" rx="11" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="54" y="313" font-size="10" font-weight="800" fill="#92400e" font-family="Segoe UI, sans-serif">SHARED TYPED STATE + LIVE SSE BUS</text>
+
+  <text x="40" y="341" font-size="10.8" font-weight="700" fill="#12211b" font-family="Consolas, monospace">
+    EssayState = { title, summary, tone, outline, draft, final_essay, critique_notes, step_metrics }
+  </text>
+  <text x="40" y="362" class="t-sub">
+    Flask streams every node update live via LangGraph stream_mode="updates" → Browser animates each node &amp; shows Mermaid Topology + Copy/Download .md
+  </text>
+
+  <!-- State Bus Connectors -->
+  <path d="M 242 246 L 242 282" class="flow-gold" marker-end="url(#lgGold)"/>
+  <path d="M 474 246 L 474 282" class="flow-gold" marker-end="url(#lgGold)"/>
+  <path d="M 706 246 L 706 282" class="flow-gold" marker-end="url(#lgGold)"/>
+</svg>

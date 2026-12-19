@@ -14,13 +14,7 @@ A stateful, multi-step **LangGraph `StateGraph`** workflow that transforms a use
 
 Instead of relying on a single generic LLM call, **LangGraph** breaks content generation into 3 focused reasoning stages that read from and update a shared strongly-typed `EssayState` (`TypedDict`):
 
-```mermaid
-flowchart LR
-    S(["START<br/>(title, summary, tone)"]) --> N1["Node 1: plan_outline<br/>Thesis Statement +<br/>3-Section Blueprint<br/>(temp = 0.35)"]
-    N1 --> N2["Node 2: write_draft<br/>Full Multi-Paragraph<br/>First Draft<br/>(temp = 0.55)"]
-    N2 --> N3["Node 3: polish_essay<br/>Editorial Refinement +<br/>3 Critique Notes<br/>(temp = 0.30)"]
-    N3 --> E(["END<br/>Publication-Ready Output<br/>+ Per-Node Metrics"])
-```
+![LangGraph 3-Step Stateful Content Workflow Architecture](assets/langgraph_workflow_architecture.svg)
 
 ---
 
@@ -50,6 +44,8 @@ flowchart LR
 ```text
 LangGraph_MultiStep_Content_Workflow/
 ├── README.md                  # Architecture, StateGraph breakdown & setup guide
+├── assets/
+│   └── langgraph_workflow_architecture.svg  # Animated 3-node StateGraph diagram
 ├── essay_graph.py             # Core LangGraph StateGraph (State, 3 Nodes, Edges, CLI test)
 ├── app.py                     # Flask SSE streaming backend (Port 5090)
 ├── templates/
