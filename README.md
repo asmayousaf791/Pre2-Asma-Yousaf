@@ -6,7 +6,7 @@
   <a href="#-major-ai--ml--genai-projects"><strong>🚀 Major Projects</strong></a> ·
   <a href="#-interactive-project-deep-dives-click-to-expand"><strong>🔍 Interactive Deep-Dives</strong></a> ·
   <a href="#-technology-stack"><strong>🛠️ Tech Stack</strong></a> ·
-  <a href="#-pre-internship-foundational-tasks-task1--task_11"><strong>📚 11 Tasks</strong></a> ·
+  <a href="#-pre-internship-foundational-tasks-task1--task_15"><strong>📚 15 Tasks</strong></a> ·
   <a href="#-security--engineering-standards"><strong>🔒 Security</strong></a>
 </p>
 
@@ -14,7 +14,7 @@
 
 ## 👋 About This Portfolio
 
-Welcome to my **AI / Machine Learning & Generative AI Pre-Internship Portfolio** at **LimeoX**. This repository brings together **4 end-to-end production AI/ML & GenAI systems** — spanning **Large-Scale NLP & Transformer Fine-Tuning**, **Pinecone Serverless RAG**, **Autonomous Multi-Tool AI Agents with Official MCP v2 Servers**, and **Stateful LangGraph Workflows** — alongside **11 foundational ML/DL tasks**.
+Welcome to my **AI / Machine Learning & Generative AI Pre-Internship Portfolio** at **LimeoX**. This repository brings together **4 end-to-end production AI/ML & GenAI systems** — spanning **Large-Scale NLP & Transformer Fine-Tuning**, **Pinecone Serverless RAG**, **Autonomous Multi-Tool AI Agents with Official MCP v2 Servers**, and **Stateful LangGraph Workflows** — alongside **15 foundational ML, RL, DL & Computer Vision tasks**.
 
 ---
 
@@ -91,16 +91,20 @@ Welcome to my **AI / Machine Learning & Generative AI Pre-Internship Portfolio**
 
 ---
 
-## 📚 Pre-Internship Foundational Tasks (`Task1` – `Task_11`)
+## 📚 Pre-Internship Foundational Tasks (`Task1` – `Task_15`)
 
 <details>
-<summary><strong>Click to view all 11 Foundational ML / DL & NLP Tasks</strong></summary>
+<summary><strong>Click to view all 15 Foundational ML, Unsupervised, RL, DL &amp; CNN Tasks</strong></summary>
 <br/>
 
 | Task | Folder Link | Core Topic |
 | :---: | :--- | :--- |
-| **1 – 5** | [`Task1/`](./Task1) · [`Task_2/`](./Task_2) · [`Task_3/`](./Task_3) · [`Task_4/`](./Task_4) · [`Task_5/`](./Task_5) | Python data engineering, preprocessing, EDA, and supervised ML foundations. |
-| **6 – 11** | [`Task_6/`](./Task_6) · [`Task_7/`](./Task_7) · [`Task_8/`](./Task_8) · [`Task_9/`](./Task_9) · [`Task_10/`](./Task_10) · [`Task_11/`](./Task_11) | Model evaluation, AutoML & clustering experiments, deep learning & applied NLP tasks. |
+| **1 – 5** | [`Task1/`](./Task1) · [`Task_2/`](./Task_2) · [`Task_3/`](./Task_3) · [`Task_4/`](./Task_4) · [`Task_5/`](./Task_5) | Scraping, PostgreSQL import, preprocessing, data validation, and EDA. |
+| **6 – 11** | [`Task_6/`](./Task_6) · [`Task_7/`](./Task_7) · [`Task_8/`](./Task_8) · [`Task_9/`](./Task_9) · [`Task_10/`](./Task_10) · [`Task_11/`](./Task_11) | Feature engineering, Logistic/KNN/DT/RF/SVM, SMOTE Before/After comparison, and AutoML benchmarks (PyCaret, FLAML, H2O, TPOT, AutoGluon). |
+| **12** | [`Task_12_Unsupervised_PCA_Clustering/`](./Task_12_Unsupervised_PCA_Clustering) | Unsupervised Learning — PCA, Hierarchical &amp; DBSCAN clustering on 100K news. |
+| **13** | [`Task_13_Reinforcement_Learning_QLearning/`](./Task_13_Reinforcement_Learning_QLearning) | Reinforcement Learning — Value-based Q-Learning news recommendation agent. |
+| **14** | [`Task_14_Deep_Learning_News_Classifier/`](./Task_14_Deep_Learning_News_Classifier) | Deep Learning — Multi-Layer Perceptron (ANN) news classifier on TF-IDF features. |
+| **15** | [`Task_15_CNN_Image_Detection_Sobel/`](./Task_15_CNN_Image_Detection_Sobel) | Computer Vision / CNN — Sobel edge detection kernels, stride &amp; feature maps. |
 
 </details>
 
